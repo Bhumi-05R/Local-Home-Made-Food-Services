@@ -1,0 +1,59 @@
+### Register User
+POST {{baseUrl}}/users/register
+Content-Type: application/json
+
+{
+  "name": "Jane Doe",
+  "email": "jane@example.com",
+  "password": "P@ssw0rd!"
+}
+
+### Login User
+POST {{baseUrl}}/users/login
+Content-Type: application/json
+
+{
+  "email": "jane@example.com",
+  "password": "P@ssw0rd!"
+}
+
+### Create Recipe (requires token)
+POST {{baseUrl}}/recipes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Spicy Chickpea Curry",
+  "description": "Hearty curry with chickpeas and tomatoes",
+  "ingredients": ["chickpeas","tomato","onion","garam masala"],
+  "price": 12.5
+}
+
+### Get Recipes
+GET {{baseUrl}}/recipes
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+
+### Get Recipe By ID
+GET {{baseUrl}}/recipes/{{recipeId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+
+### Place Order
+POST {{baseUrl}}/orders
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "userId": "{{userId}}",
+  "items": [ { "recipeId": "{{recipeId}}", "quantity": 2 } ],
+  "total": 25.0,
+  "address": "123 Main St, City"
+}
+
+### Get Orders By User
+GET {{baseUrl}}/orders/{{userId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}

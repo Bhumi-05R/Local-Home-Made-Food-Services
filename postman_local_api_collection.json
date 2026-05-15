@@ -1,0 +1,144 @@
+{
+  "info": {
+    "name": "Local Homemade Food Marketplace (Mini Swiggy but unique) - API Collection",
+    "description": "Collection for testing the Local Homemade Food Marketplace (Mini Swiggy but unique) services on http://localhost:4000/api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000/api" },
+    { "key": "token", "value": "" },
+    { "key": "userId", "value": "" },
+    { "key": "recipeId", "value": "" },
+    { "key": "orderId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Register User",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "{{baseUrl}}/users/register", "host": ["{{baseUrl}}"], "path": ["users","register"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"password\": \"P@ssw0rd!\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Login User",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "{{baseUrl}}/users/login", "host": ["{{baseUrl}}"], "path": ["users","login"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"jane@example.com\",\n  \"password\": \"P@ssw0rd!\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Login returned 200', function () { pm.response.to.have.status(200); });",
+              "var json = pm.response.json();",
+              "if(json.token){ pm.collectionVariables.set('token', json.token); }",
+              "if(json.user && json.user.id){ pm.collectionVariables.set('userId', json.user.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Recipe",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{baseUrl}}/recipes", "host": ["{{baseUrl}}"], "path": ["recipes"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Spicy Chickpea Curry\",\n  \"description\": \"Hearty curry with chickpeas and tomatoes\",\n  \"ingredients\": [\"chickpeas\",\"tomato\",\"onion\",\"garam masala\"],\n  \"price\": 12.5\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Create recipe returned 201 or 200', function () { pm.expect([200,201]).to.include(pm.response.code); });",
+              "var json = pm.response.json();",
+              "if(json.recipe){ pm.collectionVariables.set('recipeId', json.recipe.id || json.recipe._id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Recipes",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{baseUrl}}/recipes", "host": ["{{baseUrl}}"], "path": ["recipes"] }
+      }
+    },
+    {
+      "name": "Get Recipe By ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{baseUrl}}/recipes/{{recipeId}}", "host": ["{{baseUrl}}"], "path": ["recipes","{{recipeId}}"] }
+      }
+    },
+    {
+      "name": "Place Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{baseUrl}}/orders", "host": ["{{baseUrl}}"], "path": ["orders"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"items\": [\n    { \"recipeId\": \"{{recipeId}}\", \"quantity\": 2 }\n  ],\n  \"total\": 25.0,\n  \"address\": \"123 Main St, City\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Order placed', function () { pm.expect([200,201]).to.include(pm.response.code); });",
+              "var json = pm.response.json();",
+              "if(json.order){ pm.collectionVariables.set('orderId', json.order.id || json.order._id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Orders By User",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{baseUrl}}/orders/{{userId}}", "host": ["{{baseUrl}}"], "path": ["orders","{{userId}}"] }
+      }
+    }
+  ]
+}

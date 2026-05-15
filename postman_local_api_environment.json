@@ -1,0 +1,13 @@
+{
+  "id": "local-api-env",
+  "name": "Local Homemade Food Marketplace Environment",
+  "values": [
+    { "key": "baseUrl", "value": "http://localhost:4000/api", "enabled": true },
+    { "key": "token", "value": "", "enabled": true },
+    { "key": "userId", "value": "", "enabled": true },
+    { "key": "recipeId", "value": "", "enabled": true },
+    { "key": "orderId", "value": "", "enabled": true }
+  ],
+  "_postman_variable_scope": "environment",
+  "timestamp": 0
+}
